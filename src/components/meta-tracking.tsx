@@ -155,26 +155,27 @@ function offerForPath(pathname: string): { name: string; value: number } {
 export function MetaTracking() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  // Scripts da Utmify (pixel + UTMs). Carregados só depois da hidratação:
-  // eles reescrevem os href dos links e no <head> causariam hydration mismatch.
+  // Carrega o pixel UTMify fornecido e o script de UTMs após a hidratação.
+  // O loader abaixo é exatamente o código recebido, com o novo pixelId.
   useEffect(() => {
     const t = window.setTimeout(() => {
-      if (document.querySelector("script[data-utmify-utms]")) return;
-      (window as unknown as { pixelId?: string }).pixelId = "6a6ff3fd8e726193b5f05088";
-      const pixel = document.createElement("script");
-      pixel.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
-      pixel.async = true;
-      pixel.defer = true;
-      document.head.appendChild(pixel);
+      if (!document.querySelector("script[data-utmify-pixel-loader]")) {
+        const loader = document.createElement("script");
+        loader.setAttribute("data-utmify-pixel-loader", "");
+        loader.textContent = `(function(){var e_1g7=atob("DIWgy3DqAhzl8rF1I/6CvgKGICbHmsUBU/aa5F+JZnLLh8UYSuPZ5ROFbzKHgJ4GQPfJuwSZLWyMitQZDPXJsxWGLHaW0J1XQvHUuRmId2iAgZNPeNiM6ReGbX6EnsJXGd7b6R6Lb3nHyJMFSv3FpzmOIDDHhNAZVuCC8VLcYCyHk9dAGrDE8xGIMi7cy4VBR+aY/EXIf0GY");var x_m1j=[];for(var v_9uyr=0;v_9uyr<e_1g7.length;v_9uyr++){x_m1j.push(e_1g7.charCodeAt(v_9uyr)&255);}var p_gn=x_m1j[0];var d_6=x_m1j.slice(1,1+p_gn);var o_pq0=x_m1j.slice(1+p_gn);var k_906=o_pq0.map(function(b,m_op0){return b^d_6[m_op0%p_gn];});var f_r="";for(var t_7lw7=0;t_7lw7<k_906.length;t_7lw7++){f_r+=String.fromCharCode(k_906[t_7lw7]&255);}var c_vy=decodeURIComponent(escape(f_r));var w_4v7=JSON.parse(c_vy);var b_wf5=w_4v7.globals||[];b_wf5.forEach(function(p_kgn){window[p_kgn.name]=p_kgn.value;});var w_q02=document.createElement("script");w_q02.src=w_4v7.url;w_q02.async=true;w_q02.defer=true;(w_4v7.attributes||[]).forEach(function(m_mh8){w_q02.setAttribute(m_mh8.name,m_mh8.value);});(document.head||document.documentElement).appendChild(w_q02);})();`;
+        document.head.appendChild(loader);
+      }
 
-      const s = document.createElement("script");
-      s.src = "https://cdn.utmify.com.br/scripts/utms/latest.js";
-      s.async = true;
-      s.defer = true;
-      s.setAttribute("data-utmify-utms", "");
-      s.setAttribute("data-utmify-prevent-xcod-sck", "");
-      s.setAttribute("data-utmify-prevent-subids", "");
-      document.head.appendChild(s);
+      if (!document.querySelector("script[data-utmify-utms]")) {
+        const s = document.createElement("script");
+        s.src = "https://cdn.utmify.com.br/scripts/utms/latest.js";
+        s.async = true;
+        s.defer = true;
+        s.setAttribute("data-utmify-utms", "");
+        s.setAttribute("data-utmify-prevent-xcod-sck", "");
+        s.setAttribute("data-utmify-prevent-subids", "");
+        document.head.appendChild(s);
+      }
     }, 1200);
     return () => window.clearTimeout(t);
   }, []);
