@@ -331,7 +331,7 @@ function OfertaPage() {
 
 
           <div className="text-center mb-2">
-            <p className="text-sm text-muted-foreground line-through">De R$ 147,00</p>
+            <p className="text-sm text-muted-foreground line-through">De R$ 197,00</p>
             <p className="text-4xl sm:text-5xl font-black text-brand-red">R$ 29,90</p>
             <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center gap-1.5">
               <Pizza className="w-3.5 h-3.5 text-brand-red" /> menos que uma pizza · até 3x no cartão
@@ -407,7 +407,7 @@ function OfertaPage() {
             <CheckoutLink className="block w-full bg-white text-brand-red hover:bg-yellow-300 transition-colors font-black text-base sm:text-lg py-4 rounded-xl shadow-lg active:scale-[0.99]">
               COMEÇAR MEU TREINAMENTO HOJE →
             </CheckoutLink>
-            <p className="text-[10px] sm:text-xs text-white/60 mt-2">Oferta + bônus expiram quando o contador zerar · preço volta para R$ 147</p>
+            <p className="text-[10px] sm:text-xs text-white/60 mt-2">Oferta + bônus expiram quando o contador zerar · preço volta para R$ 197</p>
           </div>
         </div>
       </section>
